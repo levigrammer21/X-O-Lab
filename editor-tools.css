@@ -1,0 +1,51 @@
+/* Compact field-first editor. Scoped so team, quiz and formation views stay unchanged. */
+#editorScreen { --xo-panel: #141a21; --xo-edge: #35404b; --xo-neutral: #c0cbd9; }
+#editorScreen :is(button,input,textarea,select,summary):focus-visible { outline:2px solid #ffd46d; outline-offset:-2px; }
+#editorScreen:not(.presentation-mode) .editor-hdr { background:#11161c; }
+#editorScreen:not(.presentation-mode) .canvas-wrap { flex:1 1 0; min-height:0; padding:0; display:block; }
+#editorScreen:not(.presentation-mode) #playCanvas { position:absolute; inset:0; border-radius:0; box-shadow:none; }
+#editorScreen .editor-dock { position:relative; z-index:2; flex:0 0 auto; box-shadow:0 -9px 24px #05070b59; }
+#editorScreen .editor-dock .play-control-strip {
+  display:flex!important; align-items:center; justify-content:center; gap:5px;
+  padding:5px max(6px,env(safe-area-inset-right)) 5px max(6px,env(safe-area-inset-left));
+  background:var(--xo-panel); border-top:1px solid var(--xo-edge); overflow-x:auto;
+}
+#editorScreen .editor-dock .play-action-row { display:flex; flex:1; gap:5px; justify-content:center; background:transparent; padding:0; border:0; }
+#editorScreen .editor-dock :is(.play-action-btn,.play-step-btn,.xo-dock-button) {
+  width:auto; flex:0 0 auto; min-width:38px; height:42px; padding:0 8px;
+  font:750 .79rem 'DM Sans',sans-serif; white-space:nowrap; color:#ecf1fa;
+  background:#222b36; border:1px solid var(--xo-edge); border-radius:9px; cursor:pointer;
+}
+#editorScreen .editor-dock .play-step-btn { font-size:1.16rem; }
+#editorScreen .editor-dock :is(button[aria-expanded=true],button[aria-pressed=true]) { color:#ffd776; border-color:#bb9350; }
+#editorScreen .editor-dock #animateBtn { color:#16120b; background:#f3be49; border-color:#f3be49; }
+#editorScreen .editor-dock button:disabled { opacity:.44; cursor:default; }
+#editorScreen .editor-dock .play-info-row[hidden], #editorScreen .editor-dock .xo-timeline[hidden] { display:none!important; }
+#editorScreen .editor-dock .play-info-row {
+  position:absolute; inset-inline:0; bottom:100%; z-index:4;
+  border:1px solid var(--xo-edge); background:#121923!important; max-height:46dvh; overflow:auto;
+  box-shadow:0 -12px 30px #02040888;
+}
+#editorScreen .editor-dock .play-info-row label, #editorScreen .editor-dock .play-meta-label { color:var(--xo-neutral)!important; }
+#editorScreen .xo-timeline { display:grid; grid-template-columns:auto minmax(70px,1fr) auto auto; align-items:center; gap:8px; padding:1px 10px 5px; background:#141a21; }
+#editorScreen .xo-timeline output { font-variant-numeric:tabular-nums; white-space:nowrap; font-size:.8rem; color:var(--xo-neutral); }
+#editorScreen .xo-timeline input { width:100%; height:42px; margin:0; accent-color:#f3be49; cursor:pointer; touch-action:pan-y; }
+#editorScreen .editor-dock .bot-bar { padding:4px 7px calc(5px + var(--safe)); }
+#editorScreen .editor-dock .tool-row { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; margin:0; }
+#editorScreen .editor-dock .tool-btn { width:100%; min-width:0; height:46px; padding:1px; border-radius:8px; font-size:.64rem; color:#c0cbd9; background:#202935; border-color:#35404b; }
+#editorScreen .editor-dock .tool-btn .ti { font-size:1rem; line-height:1.1; margin-bottom:2px; }
+#editorScreen .editor-dock .tool-btn.on { background:#342b18; color:#ffd776; }
+#editorScreen .editor-dock .opts { min-height:0; margin-top:4px; color:#c0cbd9; }
+#editorScreen .editor-dock .opts .olbl { color:var(--xo-neutral); }
+#editorScreen .editor-dock .opts .chip { height:32px; }
+#editorScreen.presentation-mode .editor-dock .play-action-row { display:flex!important; }
+#editorScreen.presentation-mode .editor-dock :is(#flipPlayBtn,#xoNotesBtn) { display:none!important; }
+#editorScreen.presentation-mode .editor-dock .play-control-strip:last-child { padding-bottom:calc(5px + var(--safe)); }
+#editorScreen.is-viewer .editor-dock .bot-bar { display:none!important; }
+#editorScreen.is-viewer .editor-dock .play-control-strip { padding-bottom:calc(5px + var(--safe)); }
+@media(max-width:430px){
+ #editorScreen .editor-dock .play-action-row { gap:3px; }
+ #editorScreen .editor-dock .play-control-strip { gap:3px; }
+ #editorScreen .editor-dock :is(.play-action-btn,.play-step-btn,.xo-dock-button) { min-width:32px; padding:0 5px; }
+ #editorScreen .editor-dock .tool-btn { font-size:.62rem; }
+}

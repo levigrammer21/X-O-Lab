@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111716"><title>8-man demo | XO Playbook</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="xo-demo.css"></head>
+<body>
+<header><a href="./" aria-label="Back to XO Playbook"><img src="icon-192.png" alt=""> XO PLAYBOOK</a><span>8-MAN DEMO</span></header>
+<main>
+ <section class="hero"><div class="eyebrow">PLAY SERIES · POWER RIGHT</div><h1>One look. Three calls.</h1><p>See how the same formation sets up a sweep, a counter, and a play-action pass. Pick a position to see only that player’s job.</p></section>
+ <div class="switches" aria-label="Pick a play"><button data-play="sweep" aria-pressed="true">12 · Sweep</button><button data-play="counter" aria-pressed="false">24 · Counter</button><button data-play="pass" aria-pressed="false">36 · Play Action</button></div>
+ <section class="playboard" aria-label="Interactive 8-man play diagram">
+  <div class="board-header"><div><div class="eyebrow" id="play-type">RUN</div><h2 id="title">Power Right Sweep</h2></div><label>My position<select id="position"><option value="">Full play</option></select></label></div>
+  <svg id="field" viewBox="0 0 640 372" role="img" aria-label="Animated 8-player football diagram">
+   <defs><pattern id="grid" width="64" height="46.5" patternUnits="userSpaceOnUse"><path d="M64 0H0v46.5" fill="none" stroke="#c3e2c433" stroke-width="1"/></pattern><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L8 4L0 8" fill="#ffd275"/></marker><marker id="block" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M5 0v8" stroke="#84e0e8" stroke-width="2"/></marker></defs>
+   <rect width="640" height="372" fill="#123829"/><rect width="640" height="372" fill="url(#grid)"/>
+   <path d="M18 46.5h604m-604 93h604m-604 93h604m-604 93h604" opacity=".27" stroke="#d3ead8" stroke-width="2"/>
+   <path d="M18 225h604" stroke="#f4d899" stroke-width="2" opacity=".75"/>
+   <text x="26" y="214" fill="#f4d899" font-size="12" font-weight="700">LINE OF SCRIMMAGE</text>
+   <g id="routes"></g><g id="players"></g>
+  </svg>
+  <div class="transport"><button id="play" class="gold">Play</button><button id="speed" aria-pressed="false">1×</button><label class="timeline">Play timeline<input type="range" id="progress" min="0" max="1000" value="0"></label></div>
+  <p class="cue" id="cue" aria-live="polite"></p>
+  <div class="legend"><span><i></i> Route / carry</span><span><i></i> Block</span></div>
+ </section>
+ <footer><a href="./">Back to XO Playbook</a><span>No account needed. This demo does not change your playbook.</span></footer>
+</main><script type="module" src="xo-demo.mjs"></script></body></html>

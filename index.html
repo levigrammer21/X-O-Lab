@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>XO Playbook v1.1.7</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>XO Playbook v2.0.0</title>
+<link rel="stylesheet" href="xo-launch.css">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -966,6 +967,9 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
   #playsScreen .reorder-row .rb{height:32px;font-size:14px}
 }
 </style>
+<link rel="stylesheet" href="./editor-tools.css">
+<link rel="stylesheet" href="./xo-gameday.css">
+<link rel="stylesheet" href="playbook-extras.css">
 </head>
 <body>
 <script>
@@ -1027,38 +1031,40 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
   </div>
   <div class="landing-box">
     <img src="icon-512.png" alt="XO Playbook" class="landing-img">
-    <div class="landing-tag" style="display:none"></div>
-    <div class="app-version-badge" id="appVersionBadge">v1.1.8 · Coach Pro Tools</div>
-    <div class="landing-card" onclick="goLogin()">
-      <div class="landing-card-row">
-        <div class="landing-card-ico" style="background:rgba(240,180,41,.15);color:var(--accent)">🔐</div>
-        <div class="landing-card-body">
-          <div class="landing-card-title">Login</div>
-          <div class="landing-card-sub">Coaches can manage their playbooks and account.</div>
-        </div>
+    <h1>Draw it. Teach it. Call it.</h1>
+    <p class="landing-intro">An animated football playbook for coaches, players, and parents.</p>
+    <div class="app-version-badge" id="appVersionBadge">v2.0.0 · Game Day Edition</div>
+    <button type="button" class="landing-card" onclick="goLogin()">
+      <span class="landing-card-row">
+        <span class="landing-card-ico" style="background:rgba(240,180,41,.15);color:var(--accent)">COACH</span>
+        <span class="landing-card-body">
+          <span class="landing-card-title">Coach sign in</span>
+          <span class="landing-card-sub">Coaches can manage their playbooks and account.</span>
+        </span>
         <span class="chevron">›</span>
-      </div>
-    </div>
-    <div class="landing-card" onclick="goRegister()">
-      <div class="landing-card-row">
-        <div class="landing-card-ico" style="background:rgba(65,201,122,.15);color:var(--green)">➕</div>
-        <div class="landing-card-body">
-          <div class="landing-card-title">Register</div>
-          <div class="landing-card-sub">Create a Basic Coach account.</div>
-        </div>
+      </span>
+    </button>
+    <button type="button" class="landing-card" onclick="goRegister()">
+      <span class="landing-card-row">
+        <span class="landing-card-ico" style="background:rgba(65,201,122,.15);color:var(--green)">NEW</span>
+        <span class="landing-card-body">
+          <span class="landing-card-title">Create a coach account</span>
+          <span class="landing-card-sub">Create a Basic Coach account.</span>
+        </span>
         <span class="chevron">›</span>
-      </div>
-    </div>
-    <div class="landing-card" onclick="goGuest()">
-      <div class="landing-card-row">
-        <div class="landing-card-ico" style="background:rgba(65,130,240,.15);color:var(--blue)">🔑</div>
-        <div class="landing-card-body">
-          <div class="landing-card-title">Players &amp; Parents</div>
-          <div class="landing-card-sub">Use your coach's view code to access the playbook.</div>
-        </div>
+      </span>
+    </button>
+    <button type="button" class="landing-card" onclick="goGuest()">
+      <span class="landing-card-row">
+        <span class="landing-card-ico" style="background:rgba(65,130,240,.15);color:var(--blue)">TEAM</span>
+        <span class="landing-card-body">
+          <span class="landing-card-title">Players &amp; Parents</span>
+          <span class="landing-card-sub">Use your coach's view code to access the playbook.</span>
+        </span>
         <span class="chevron">›</span>
-      </div>
-    </div>
+      </span>
+    </button>
+    <a class="landing-card xo-sample" href="demo.html"><span class="landing-card-row"><span class="landing-card-ico" aria-hidden="true">XO</span><span class="landing-card-body"><span class="landing-card-title">Try an 8-man demo</span><br><span class="landing-card-sub">Watch a sweep, counter, and play-action pass. No account needed.</span></span><span class="chevron" aria-hidden="true">›</span></span></a>
     <div style="font-size:10px;color:var(--muted);text-align:center;margin-top:20px;letter-spacing:.5px" id="connTag">Loading…</div>
   </div>
 </div>
@@ -1150,16 +1156,16 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
 <div class="screen hidden pw-screen" id="patchNotesScreen">
   <div class="pw-box">
     <h2>Patch Notes</h2>
-    <p>Current Version: <b id="patchCurrentVersion" style="color:var(--accent)">v1.1.7</b></p>
+    <p>Current Version: <b id="patchCurrentVersion" style="color:var(--accent)">v2.0.0</b></p>
 
 
     <div class="patch-version-card current">
       <div class="patch-current-label">Current Build</div>
-      <div class="patch-version-title"><span>v1.1.7</span> — Simple Formation Setup</div>
+      <div class="patch-version-title"><span>v2.0.0</span> — Game Day Edition</div>
       <ul class="patch-list">
-        <li>New formations now start with a full, draggable set of players instead of an empty field.</li>
-        <li>Added a Set / Line name for labels like Right, Left, Trips, Tight, or Slot.</li>
-        <li>Formation setup wording now focuses on one simple action: drag players and they snap to the grid.</li>
+        <li>Larger mobile field, recoverable play drafts, and slow-motion replay controls.</li>
+        <li>Position-by-position teaching and linked plays in the same series.</li>
+        <li>Offline Game Day decks, numbered wristband inserts, and a no-account 8-man demo.</li>
       </ul>
     </div>
     <div class="patch-version-card">
@@ -1279,6 +1285,7 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
     <button class="hdr-btn ghost" onclick="openSheet('findPlaybookSheet')" id="findPlaybookBtn">Find Playbook</button>
     <button class="hdr-btn" onclick="openSheet('newPlaybookSheet')">+ New</button>
   </div>
+  <button class="gd-action gd-saved-entry" id="gameDaySavedBtn" type="button" onclick="openOfflineGameDays()" hidden>Offline Game Day</button>
   <div class="scroll" id="playbooksList"></div>
 </div>
 
@@ -1331,9 +1338,26 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
   <div class="hdr">
     <button class="hdr-back" onclick="goBack('formationsScreen','callSheetScreen')">←</button>
     <div class="hdr-title"><h1>CALL SHEET</h1><p id="callSheetSub">Situational calls from your plays</p></div>
+    <button class="hdr-btn ghost" id="gameDayQuickBtn" onclick="openGameDay()" disabled>Game Day</button>
     <button class="hdr-btn" onclick="saveCallSheet()">Save</button>
   </div>
   <div class="scroll" id="callSheetBody"></div>
+</div>
+
+<div class="screen hidden" id="gameDayScreen">
+  <div class="hdr">
+    <button class="hdr-back" aria-label="Back" onclick="backFromGameDay()">←</button>
+    <div class="hdr-title"><h1>GAME DAY</h1><p>Numbered calls and diagrams</p></div>
+  </div>
+  <div class="scroll" id="gameDayBody"></div>
+</div>
+<div class="screen hidden" id="gameDayLibraryScreen">
+  <div class="hdr">
+    <button class="hdr-back" id="gameDayOfflineBack" aria-label="Back" onclick="backFromOfflineGameDays()">←</button>
+    <div class="hdr-title"><h1>OFFLINE GAME DAY</h1><p>Saved on this device</p></div>
+    <button class="hdr-btn ghost" id="gameDayReconnectBtn" type="button" onclick="location.reload()" hidden>Reconnect</button>
+  </div>
+  <div class="scroll" id="gameDayLibraryBody"></div>
 </div>
 
 <!-- PLAYS -->
@@ -1404,18 +1428,28 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
   <div class="editor-hdr">
     <button class="e-back" onclick="backFromPlayEditor()">←</button>
     <div class="name-wrap"><input id="playNameInput" placeholder="Play name…" maxlength="40"><span class="play-counter" id="playCounter">—</span></div>
+    <button id="playDraftStatus" class="xo-draft-status" type="button" aria-live="polite" hidden></button>
     <button class="e-save" onclick="savePlay()">SAVE</button>
     <button class="e-back" onclick="printPlay()" style="margin-left:2px">🖨</button>
   </div>
   <div class="canvas-wrap" id="canvasWrap"><canvas id="playCanvas"></canvas><div class="precision-pad" id="playPrecisionPad"><button class="nudge" onclick="nudgePlayPlayer(-1,-1)">↖</button><button class="nudge" onclick="nudgePlayPlayer(0,-1)">↑</button><button class="nudge" onclick="nudgePlayPlayer(1,-1)">↗</button><button class="nudge" onclick="nudgePlayPlayer(-1,0)">←</button><button class="nudge lbl">NUDGE</button><button class="nudge" onclick="nudgePlayPlayer(1,0)">→</button><button class="nudge" onclick="nudgePlayPlayer(-1,1)">↙</button><button class="nudge" onclick="nudgePlayPlayer(0,1)">↓</button><button class="nudge" onclick="nudgePlayPlayer(1,1)">↘</button></div></div>
 
-  <div class="play-info-row" id="playInfoRow">
+
+  <div class="xo-featurebar" id="playbookFeaturebar" aria-label="Play teaching tools">
+    <button type="button" id="xoPositionBtn" onclick="openPositionPicker()">Position</button>
+    <button type="button" id="xoFullDiagramBtn" onclick="focusPlayPosition(null)" hidden>Full diagram</button>
+    <button type="button" id="xoSeriesBtn" onclick="openPlaySeries()">Series</button>
+    <span class="xo-featurelabel" id="xoFocusLabel" aria-live="polite"></span>
+  </div>
+
+  <div class="editor-dock">
+  <div class="play-info-row" id="playInfoRow" hidden>
     <div class="play-desc-wrap" id="playDescWrap">
-      <label>Play Description / Coaching Notes</label>
+      <label for="playDescInput">Coaching notes</label>
       <textarea id="playDescInput" placeholder="Enter play description…" maxlength="500"></textarea>
     </div>
     <div class="play-meta-row" id="playMetaRow">
-      <span class="play-meta-label">Play Type</span>
+      <label class="play-meta-label" for="playTypeSelect">Play Type</label>
       <select class="play-type-select" id="playTypeSelect">
         <option value="">Unlabeled</option>
         <option value="run">Run</option>
@@ -1424,14 +1458,22 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
     </div>
   </div>
 
+  <div class="xo-timeline" id="xoTimeline" aria-label="Play playback controls" hidden>
+    <output id="xoPlayTime" for="xoScrubber">0.0s</output>
+    <input type="range" id="xoScrubber" min="0" max="1000" step="1" value="0" aria-label="Playback position">
+    <button class="xo-dock-button" id="xoSpeedBtn" type="button" aria-label="Switch to half speed" aria-pressed="false">1×</button>
+    <button class="xo-dock-button" id="xoEditReset" type="button">Reset</button>
+  </div>
   <div class="play-control-strip" id="playControlStrip">
-    <button class="play-step-btn" id="prevPlayBtn" onclick="openAdjacentPlay(-1)">← Previous Play</button>
+    <button class="play-step-btn" id="prevPlayBtn" aria-label="Previous play" title="Previous play" onclick="openAdjacentPlay(-1)">‹</button>
     <div class="play-action-row" id="playActionRow">
-      <button class="play-action-btn" id="flipPlayBtn" onclick="flipPlay()">↔ Flip Play</button>
-      <button class="play-action-btn" id="animateBtn" onclick="toggleRouteAnimation()">▶ Animate</button>
-      <button class="play-action-btn" id="fullscreenBtn" onclick="togglePlayFullscreen()">⛶ Fullscreen</button>
+      <button class="play-action-btn" id="animateBtn" onclick="toggleRouteAnimation()">▶ Play</button>
+      <button class="xo-dock-button" id="xoNotesBtn" type="button" aria-expanded="false" aria-controls="playInfoRow">Notes</button>
+      <button class="play-action-btn" id="flipPlayBtn" aria-label="Flip play" onclick="flipPlay()">Flip</button>
+      <button class="xo-dock-button" id="xoFitBtn" type="button" aria-label="Fit play to field">Fit</button>
+      <button class="play-action-btn" id="fullscreenBtn" aria-label="Toggle fullscreen" onclick="togglePlayFullscreen()">Full</button>
     </div>
-    <button class="play-step-btn" id="nextPlayBtn" onclick="openAdjacentPlay(1)">Next Play →</button>
+    <button class="play-step-btn" id="nextPlayBtn" aria-label="Next play" title="Next play" onclick="openAdjacentPlay(1)">›</button>
   </div>
 
   <div class="bot-bar">
@@ -1442,8 +1484,10 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
       <button class="tool-btn" id="tool-zone" onclick="setZoneTool()"><span class="ti">◯</span>ZONE</button>
       <button class="tool-btn" id="tool-ball" onclick="setBallTool()"><span class="ti">🏈</span>BALL</button>
       <button class="tool-btn" id="tool-erase" onclick="toggleErase()"><span class="ti">✕</span>ERASE</button>
+      <button class="tool-btn" id="xoUndoBtn" type="button" aria-label="Undo edit" onclick="undoA()"><span class="ti">↶</span>UNDO</button>
     </div>
     <div class="opts" id="optionsRow"></div>
+  </div>
   </div>
 </div>
 
@@ -1657,12 +1701,36 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
 
 <div class="toast" id="toast"></div>
 
+<dialog class="xo-featuremodal" id="xoPositionsDialog" aria-labelledby="xoPositionTitle">
+  <div class="xo-featurecard">
+    <header><h2 id="xoPositionTitle">Tap your position</h2><button type="button" onclick="this.closest('dialog').close()">Close</button></header>
+    <p>Show one player’s routes, blocks and zones. The rest of the formation stays visible for reference.</p>
+    <div class="xo-pos-buttons" id="xoPositionButtons"></div>
+  </div>
+</dialog>
+<dialog class="xo-featuremodal" id="xoSeriesDialog" aria-labelledby="xoSeriesTitle">
+  <div class="xo-featurecard">
+    <header><h2 id="xoSeriesTitle">Play series</h2><button type="button" onclick="this.closest('dialog').close()">Close</button></header>
+    <p id="xoSeriesSummary"></p>
+    <div class="xo-pos-buttons" id="xoRelatedPlays"></div>
+    <div class="xo-featurecard" id="xoSeriesForm" style="padding:0">
+      <label id="xoSeriesNameLabel">Series name<input id="xoSeriesName" maxlength="45" placeholder="Right Sweep series"></label>
+      <label>Variation name<input id="xoVariationName" maxlength="40" placeholder="Counter"></label>
+      <button class="xo-primary" id="xoSeriesCreate" type="button" onclick="createRelatedPlay()">Create variation</button>
+      <p>Copies assignments and coaching notes into a separate play you can edit.</p>
+    </div>
+  </div>
+</dialog>
+
 <script type="module">
+import {createDraftStore,draftKey,encodeDraft} from "./xo-drafts.mjs";
+import {makePlayTimeline} from "./editor-playback.mjs";
+import { buildGameDay, readGameDays, writeGameDay, removeGameDay, makeOfflineGameDay, mountGameDay } from './xo-gameday.mjs';
 // ═══════════════════════════════════════════════
 // FIREBASE
 // ═══════════════════════════════════════════════
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-import { getFirestore, collection, doc, getDocs, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, orderBy, where, limit, increment } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getFirestore, collection, doc, getDocs, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, orderBy, where, limit, increment, writeBatch } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 import { getStorage, ref as storageRef, uploadString, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-storage.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, updateProfile, linkWithPopup, OAuthProvider, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
@@ -1684,8 +1752,8 @@ const googleProvider = new GoogleAuthProvider();
 // ═══════════════════════════════════════════════
 // APP VERSION
 // ═══════════════════════════════════════════════
-const APP_VERSION = '1.1.8';
-const RELEASE_NAME = 'Coach Pro Tools';
+const APP_VERSION = '2.0.0';
+const RELEASE_NAME = 'Game Day Edition';
 function hydrateAppVersion(){
   const badge = document.getElementById('appVersionBadge');
   if(badge) badge.textContent = `v${APP_VERSION} · ${RELEASE_NAME}`;
@@ -1738,7 +1806,7 @@ let isPanning=false, panSX=0, panSY=0;
 let eHistory=[];
 let vx=0,vy=0,vs=1;
 let pinching=false,pd0=0,pvx0=0,pvy0=0;
-let animId=null, animating=false;
+
 let playSwipeSX=0, playSwipeSY=0, playSwipeT=0;
 
 // Quiz state
@@ -1780,6 +1848,7 @@ function lockViewOnlyEditorInputs(){
 function applyViewOnlyUiLocks(){
   lockViewOnlyEditorInputs();
   const ro = isReadOnlyMode();
+  document.getElementById('editorScreen').classList.toggle('is-viewer',ro);
   ['addFormBtn','addPlayBtn','editFormBtn','playUploadBtn'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.style.display = ro ? 'none' : '';
@@ -1817,6 +1886,7 @@ function navTo(id){
 window.navTo = navTo;
 
 function goBack(toId, fromId){
+  if(fromId==='editorScreen'){stashPlayDraft(true);playDraft=null;}
   document.getElementById(fromId).classList.add('hidden');
   document.getElementById(toId).classList.remove('hidden','back');
   if(navStack.length>1) navStack.pop();
@@ -1835,7 +1905,9 @@ window.addEventListener('popstate', e => {
   }
   pushGuard();
   if(navStack.length <= 1) return;
-  const from = navStack.pop();
+  const from = navStack.at(-1);
+  if(from==='editorScreen'){stashPlayDraft(true);playDraft=null;stopRouteAnimation(false);}
+  navStack.pop();
   const to   = navStack[navStack.length - 1];
   document.getElementById(from).classList.add('hidden');
   document.getElementById(to).classList.remove('hidden','back');
@@ -2132,6 +2204,7 @@ async function enterAccountApp(userRec){
   [playbooks, coaches] = await Promise.all([loadAccountPlaybookList(), loadCoaches()]);
   playbookViewStats = isAdminRole() ? await loadAllPlaybookViewStats(playbooks) : {};
   renderPlaybooks();
+  syncGameDayEntry();
   navTo('playbooksScreen');
 }
 async function claimLegacyPlaybooksForAccount(){
@@ -2430,6 +2503,7 @@ window.logoutToLanding = ()=>{
   currentCoachId=null; currentCoachName='';
   currentPlaybook=null; currentFormation=null; currentPlay=null;
   playbooks=[]; formations=[]; plays=[];
+  clearGameDayView();
   goBack('landingScreen','playbooksScreen');
 };
 
@@ -3044,14 +3118,109 @@ function cleanCallSheet(){
 window.openCallSheet=async function(){
   if(coachToolBlocked()) return;
   document.getElementById('callSheetSub').textContent='Loading plays…';
+  document.getElementById('callSheetBody').replaceChildren();
+  document.getElementById('gameDayQuickBtn').disabled=true;
   navTo('callSheetScreen');
-  const pool=await loadAllPlayPool();
+  let pool;
+  try {pool=await loadAllPlayPool();}
+  catch {document.getElementById('callSheetSub').textContent='Could not load the call sheet. Check your connection and try again.';return;}
+  document.getElementById('gameDayQuickBtn').disabled=!pool.length;
   const data=cleanCallSheet();
   document.getElementById('callSheetSub').textContent=currentPlaybook.name+' · '+pool.length+' plays available';
   if(!pool.length){document.getElementById('callSheetBody').innerHTML='<div class="coach-lock"><b>No plays yet.</b><br>Create plays first, then build the call sheet from them.</div>';return;}
   let h='<div class="coach-tool-card"><div class="coach-tool-top"><div class="coach-tool-title">Game Day Call Sheet</div><span class="account-pill pro">PRO</span></div><div class="coach-tool-sub">Built from your saved plays and grouped by situation so a coach can scan fast on game day.</div></div>';
   CALL_BUCKETS.forEach(([key,name,hint])=>{h+=renderCallBucket(key,name,hint,data[key],data.notes?.[key]||'');});
   document.getElementById('callSheetBody').innerHTML=h;
+};
+function gameDayOwner(){
+  return auth.currentUser?.uid || null;
+}
+function syncGameDayEntry(){
+  const entry=document.getElementById('gameDaySavedBtn');
+  entry.hidden=!readGameDays(localStorage,gameDayOwner()).length;
+}
+function clearGameDayView(){
+  document.getElementById('gameDaySavedBtn').hidden=true;
+  document.getElementById('gameDayBody').replaceChildren();
+  document.getElementById('gameDayLibraryBody').replaceChildren();
+}
+function readCallSheetEditor(){
+  const data={notes:{}};
+  document.querySelectorAll('#callSheetBody .call-bucket').forEach(b=>{
+    const key=b.dataset.bucket;
+    data[key]=Array.from(b.querySelectorAll('.call-chip')).map(x=>x.dataset.id);
+    data.notes[key]=(b.querySelector('.call-note')?.value||'').trim();
+  });
+  return data;
+}
+let gameDayFrom='callSheetScreen', offlineLibraryFrom='playbooksScreen';
+window.backFromGameDay=()=>goBack(gameDayFrom,'gameDayScreen');
+window.backFromOfflineGameDays=()=>{
+  if(offlineLibraryFrom!=='landingScreen')goBack(offlineLibraryFrom,'gameDayLibraryScreen');
+};
+function gameDayLibrary(){
+  const area=document.getElementById('gameDayLibraryBody');
+  area.replaceChildren();
+  const decks=readGameDays(localStorage,gameDayOwner());
+  const list=document.createElement('div');
+  list.className='gd-calls';
+  area.append(list);
+  if(!decks.length){list.textContent='No offline call sheets saved on this device.';return;}
+  for(const deck of decks){
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='gd-call';
+    btn.textContent=deck.name+' · '+deck.calls.length+' calls';
+    btn.addEventListener('click',()=>{
+      const owner=gameDayOwner();
+      if(!owner || !readGameDays(localStorage,owner).some(value=>value.id===deck.id))return;
+      gameDayFrom='gameDayLibraryScreen';
+      navTo('gameDayScreen');
+      mountGameDay(document.getElementById('gameDayBody'),deck,{
+        renderDiagram:renderPlayToImage,
+        onRemove:()=>{
+          if(gameDayOwner()!==owner || !removeGameDay(localStorage,owner,deck.id)){toast('Could not remove offline copy','err');return;}
+          syncGameDayEntry();gameDayLibrary();backFromGameDay();
+        },
+      });
+    });
+    list.append(btn);
+  }
+}
+window.openOfflineGameDays=function(){
+  if(!gameDayOwner())return;
+  offlineLibraryFrom='playbooksScreen';
+  document.getElementById('gameDayOfflineBack').hidden=false;
+  document.getElementById('gameDayReconnectBtn').hidden=true;
+  gameDayLibrary();
+  navTo('gameDayLibraryScreen');
+};
+function showOfflineGameDayEntry(){
+  if(!readGameDays(localStorage,gameDayOwner()).length) return false;
+  offlineLibraryFrom='landingScreen';
+  document.getElementById('gameDayOfflineBack').hidden=true;
+  document.getElementById('gameDayReconnectBtn').hidden=false;
+  gameDayLibrary();
+  showScreen('gameDayLibraryScreen');
+  return true;
+}
+window.openGameDay=function(){
+  if(coachToolBlocked() || !currentPlaybook) return;
+  const deck=buildGameDay(currentPlaybook,CALL_BUCKETS,readCallSheetEditor(),callSheetPlayPool);
+  if(!deck.calls.length){toast('Add at least one play to the Call Sheet first','err');return;}
+  gameDayFrom='callSheetScreen';
+  const owner=gameDayOwner();
+  navTo('gameDayScreen');
+  mountGameDay(document.getElementById('gameDayBody'),deck,{
+    renderDiagram:renderPlayToImage,
+    onSave:owner?async()=>{
+      if(gameDayOwner()!==owner) return 'Sign in again before saving.';
+      const snapshot=await makeOfflineGameDay(deck);
+      if(gameDayOwner()!==owner) return 'Sign in again before saving.';
+      if(!writeGameDay(localStorage,owner,snapshot))return 'Could not save this copy. Your device may be low on storage.';
+      syncGameDayEntry();
+      return snapshot.unavailable?'Saved for offline. '+snapshot.unavailable+' uploaded diagram(s) could not be saved.':'Saved for offline on this device.';
+    }:null,
+  });
 };
 function renderCallBucket(key,name,hint,ids=[],note=''){
   const opts=['<option value="">+ Add play…</option>'].concat(callSheetPlayPool.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.formationName)}${p.type?' · '+esc(p.type.toUpperCase()):''}</option>`)).join('');
@@ -3073,12 +3242,14 @@ window.removeCallPlay=function(bucket,id){
 };
 window.saveCallSheet=async function(){
   if(coachToolBlocked()) return;
-  const data={notes:{}};
-  document.querySelectorAll('#callSheetBody .call-bucket').forEach(b=>{const key=b.dataset.bucket;data[key]=Array.from(b.querySelectorAll('.call-chip')).map(x=>x.dataset.id);data.notes[key]=(b.querySelector('.call-note')?.value||'').trim();});
-  currentPlaybook.callSheet=data;
-  await updateDoc(doc(db,'playbooks',currentPlaybook.id),{callSheet:data,updatedAt:Date.now()});
-  const i=playbooks.findIndex(p=>p.id===currentPlaybook.id); if(i!==-1) playbooks[i]=currentPlaybook;
-  toast('Call sheet saved','ok');
+  const data=readCallSheetEditor();
+  const playbook=currentPlaybook;
+  try{
+    await updateDoc(doc(db,'playbooks',playbook.id),{callSheet:data,updatedAt:Date.now()});
+    playbook.callSheet=data;
+    const i=playbooks.findIndex(p=>p.id===playbook.id); if(i!==-1) playbooks[i]=playbook;
+    toast('Call sheet saved','ok');
+  }catch{toast('Could not save the call sheet. Check your connection and retry.','err');}
 };
 
 // ═══════════════════════════════════════════════
@@ -3331,7 +3502,7 @@ window.setBallTool=function(){
   toast('Tap players in ball order','ok');
 };
 window.setBallMode=function(mode){ eBall.enabled=true; eBall.mode=mode==='advanced'?'advanced':'basic'; buildOpts(); drawAll(); };
-window.clearBallSequence=function(){ eBall={enabled:false,mode:eBall.mode||'basic',sequence:[]}; buildOpts(); drawAll(); };
+window.clearBallSequence=function(){ if(!canEdit)return; pushH(); eBall={enabled:false,mode:eBall.mode||'basic',sequence:[]}; buildOpts(); drawAll(); };
 window.removeBallStep=function(i){ eBall.sequence.splice(i,1); eBall.enabled=eBall.sequence.length>0; buildOpts(); drawAll(); };
 window.cycleBallType=function(i){ if(!eBall.sequence[i])return; eBall.sequence[i].type=cycleVal(eBall.sequence[i].type||'auto',['auto','instant','snap','handoff','pitch','pass']); buildOpts(); drawAll(); };
 window.cycleBallSpeed=function(i){ if(!eBall.sequence[i])return; eBall.sequence[i].speed=cycleVal(eBall.sequence[i].speed||'normal',['fast','normal','slow']); buildOpts(); drawAll(); };
@@ -3498,7 +3669,7 @@ function renderPlays(){
     return `<div class="play-card" onclick="openPlay('${p.id}')">
       <div class="play-preview" id="prev-${p.id}"></div>
       <div class="play-card-name">${esc(p.name)}${playTypeBadge(p.playType)}</div>
-      <div class="play-card-sub"><span>${(p.data?.players||[]).length}p · ${(p.data?.routes||[]).length}r${p.description?' · Notes':''}</span></div>
+      <div class="play-card-sub"><span>${(p.data?.players||[]).length}p · ${(p.data?.routes||[]).length}r${p.description?' · Notes':''}</span>${p.data?.series?.name?'<span class="xo-series-caption">'+esc(p.data.series.name)+'</span>':''}</div>
       ${reorderRow}
     </div>`;
   }).join('')}</div>`;
@@ -3534,17 +3705,164 @@ function miniPrev(play){
   cx.fillStyle=hi;cx.fillRect(0,0,cw,ch);
 }
 
-function lockedPlayPlayers(fallbackPlayers=[]){
+// Teaching view and same-formation play series. Positional selections are view-only;
+// series and coach cues are stored inside the existing play's data object.
+let positionFocus=null,positionCues=[],playSeries=null,seriesBusy=false;
+const extrasEl=id=>document.getElementById(id);
+function loadExtrasShape(data){
+  const s=data?.series;
+  return {
+    positionCues:Array.isArray(data?.positionCues)?data.positionCues.filter(c=>typeof c?.playerId==='string'&&typeof c?.text==='string').map(c=>({playerId:c.playerId,text:c.text.slice(0,100)})):[],
+    series:typeof s?.id==='string'&&s.id&&typeof s.name==='string'&&s.name.trim()?{id:s.id,name:s.name.slice(0,45)}:null
+  };
+}
+function resetPlaybookExtras(data){
+  ({positionCues,series:playSeries}=loadExtrasShape(data));
+  positionFocus=null;
+  syncPositionFocus();
+}
+function playbookExtras(){
+  return {positionCues:positionCues.map(c=>({...c})),series:playSeries?{...playSeries}:null};
+}
+function positionFocusPlayer(players){return positionFocus!=null?players.find(p=>p.id===positionFocus):null;}
+function positionFocusRoutes(routes){return positionFocus!=null?routes.filter(r=>r.playerId===positionFocus):routes;}
+function positionFocusZones(zones){return positionFocus!=null?zones.filter(r=>r.playerId===positionFocus):zones;}
+function drawPositionPlayers(c,canv,sc,players,selected,toScreen){
+  const focused=positionFocusPlayer(players);
+  if(!focused){drawPlayersOn(c,canv,sc,players,selected,toScreen);return;}
+  c.save();c.globalAlpha=.32;
+  drawPlayersOn(c,canv,sc,players.filter(p=>p!==focused),null,toScreen);
+  c.restore();
+  drawPlayersOn(c,canv,sc,[focused],focused,toScreen);
+}
+function positionDisplayName(player){
+  const raw=player.pos||'Player';
+  const matches=ePlayers.filter(p=>(p.pos||'Player')===raw).sort((a,b)=>a.x-b.x||a.y-b.y);
+  return matches.length>1?raw+' '+(matches.indexOf(player)+1):raw;
+}
+function syncPositionFocus(){
+  const p=positionFocusPlayer(ePlayers);
+  extrasEl('playbookFeaturebar').hidden=!ePlayers.length;
+  extrasEl('xoPositionBtn').setAttribute('aria-pressed',String(!!p));
+  extrasEl('xoFullDiagramBtn').hidden=!p;
+  extrasEl('xoSeriesBtn').hidden=!canEdit&&!playSeries;
+  const cue=p&&positionCues.find(c=>c.playerId===p.id)?.text;
+  const txt=p?(positionDisplayName(p)+(cue?' · '+cue:' · Assignment')):'';
+  extrasEl('xoFocusLabel').textContent=txt;
+  extrasEl('xoFocusLabel').title=txt;
+  extrasEl('xoFocusLabel').classList.toggle('xo-full-cue',!!cue);
+}
+window.focusPlayPosition=function(id){
+  if(id!==null&&!ePlayers.some(p=>p.id===id))return;
+  if(activeRoute&&canEdit)commitRoute();
+  stopRouteAnimation(false);
+  positionFocus=id;
+  syncPositionFocus();
+  drawAll();
+};
+window.openPositionPicker=function(){
+  const dialog=extrasEl('xoPositionsDialog'),buttons=extrasEl('xoPositionButtons');
+  buttons.replaceChildren();
+  for(const p of ePlayers){
+    const btn=document.createElement('button');
+    btn.type='button';btn.textContent=positionDisplayName(p);
+    btn.setAttribute('aria-pressed',String(p.id===positionFocus));
+    btn.addEventListener('click',()=>{
+      window.focusPlayPosition(p.id);
+      if(!canEdit){dialog.close();return;}
+      for(const b of buttons.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===btn));
+      showPositionCueEditor(p,dialog);
+    });
+    buttons.append(btn);
+  }
+  showPositionCueEditor(positionFocusPlayer(ePlayers),dialog);
+  dialog.showModal();
+};
+function showPositionCueEditor(p,dialog){
+  dialog.querySelector('#xoCueEdit')?.remove();
+  if(!canEdit||!p)return;
+  const label=document.createElement('label'),input=document.createElement('input');
+  label.id='xoCueEdit';label.textContent=positionDisplayName(p)+' coaching cue';
+  input.maxLength=100;input.placeholder='Example: Sell the sweep before cutting back';
+  input.value=positionCues.find(c=>c.playerId===p.id)?.text||'';
+  input.addEventListener('input',()=>{
+    positionCues=positionCues.filter(c=>c.playerId!==p.id);
+    if(input.value.trim())positionCues.push({playerId:p.id,text:input.value.trim()});
+    syncPositionFocus();
+    // Root draft integration can listen to input/change events on the editor.
+    extrasEl('editorScreen').dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  label.append(input);
+  dialog.querySelector('.xo-featurecard').append(label);
+}
+window.openPlaySeries=function(){
+  const dialog=extrasEl('xoSeriesDialog'),related=extrasEl('xoRelatedPlays');
+  related.replaceChildren();
+  const selected=playSeries;
+  extrasEl('xoSeriesSummary').textContent=selected?selected.name:'Build a family of calls from this formation.';
+  for(const p of plays.filter(p=>selected&&p.kind!=='image'&&p.data?.series?.id===selected.id)){
+    const b=document.createElement('button');
+    b.type='button';b.textContent=p.name;b.disabled=p.id===currentPlay?.id;
+    if(b.disabled)b.setAttribute('aria-current','true');
+    b.addEventListener('click',async()=>{
+      if(canEdit&&!(await saveCurrentPlay(true)))return;
+      dialog.close();window.openPlay(p.id,true);
+    });
+    related.append(b);
+  }
+  extrasEl('xoSeriesForm').hidden=!canEdit;
+  extrasEl('xoSeriesNameLabel').hidden=!!selected;
+  extrasEl('xoSeriesName').value=selected?.name||'';
+  extrasEl('xoVariationName').value='';
+  dialog.showModal();
+};
+window.createRelatedPlay=async function(){
+  if(seriesBusy||!canEdit||!enforceLimit('play'))return;
+  const name=extrasEl('xoVariationName').value.trim();
+  const seriesName=playSeries?.name||extrasEl('xoSeriesName').value.trim();
+  if(!name||!seriesName){toast('Enter a series and variation name','err');return;}
+  const btn=extrasEl('xoSeriesCreate');
+  seriesBusy=true;btn.disabled=true;
+  const dialog=extrasEl('xoSeriesDialog'),book=currentPlaybook.id,form=currentFormation.id;
+  const sourcePlays=plays;
+  try {
+    if(!(await saveCurrentPlay(true))||!currentPlay||currentPlaybook.id!==book||currentFormation.id!==form||!enforceLimit('play'))return;
+    const source=currentPlay;
+    const collectionRef=plCol(book,form);
+    const series=playSeries||{id:source.id,name:seriesName};
+    const appearance=JSON.parse(JSON.stringify(source.data));
+    const data={...appearance,series};
+    const record={name,description:source.description||'',playType:source.playType||'',kind:'drawn',data,order:nextOrder(),createdAt:Date.now()};
+    const ref=doc(collectionRef),batch=writeBatch(db);
+    if(!playSeries)batch.update(doc(collectionRef,source.id),{'data.series':series});
+    batch.set(ref,record);
+    await batch.commit();
+    source.data={...source.data,series};
+    sourcePlays.push({id:ref.id,...record});
+    if(plays===sourcePlays&&currentPlay===source){
+      renderPlays();dialog.close();window.openPlay(ref.id,true);
+    }
+    toast('Variation created','ok');
+  }catch(e){console.error(e);toast('Could not create variation','err');}
+  finally{seriesBusy=false;btn.disabled=false;}
+};
+
+let playFlipped=false;
+function lockedPlayPlayers(fallbackPlayers=[],flipped=false){
   const template=normalizeFormationPlayers(Array.isArray(currentFormation?.templatePlayers) ? currentFormation.templatePlayers : []);
   const source=template.length ? template : fallbackPlayers;
-  return JSON.parse(JSON.stringify(source||[]));
+  const players=JSON.parse(JSON.stringify(source||[]));
+  if(flipped&&template.length)for(const p of players)p.x=FW-p.x;
+  return players;
 }
 
 window.newPlay=function(){
   if(!enforceLimit('play')) return;
   currentPlay=null;
+  playFlipped=false;
   ePlayers=lockedPlayPlayers();
   eRoutes=[];eZones=[];eBall={enabled:false,mode:'basic',sequence:[]};selP=null;eHistory=[];activeRoute=null;
+  resetPlaybookExtras();
   vx=0;vy=0;vs=1;
   document.getElementById('playNameInput').value='';
   document.getElementById('playDescInput').value='';
@@ -3558,6 +3876,7 @@ window.newPlay=function(){
   updatePlayNavButtons();
   tool='draw';setSegType('route');
   navTo('editorScreen'); applyViewOnlyUiLocks();
+  openPlayDraft();
   setTimeout(()=>{refitAndDraw(window.innerWidth<720?8:24);},110);
 };
 
@@ -3673,38 +3992,158 @@ function updatePlayNavButtons(){
   if(counter) counter.textContent = idx===-1 ? (currentPlay?'—':'New') : `${idx+1} / ${list.length}`;
 }
 
+const draftStore=createDraftStore(()=>window.localStorage);
+let playDraft=null;
+function draftPayload(includeActive=true){
+  const routes=[...eRoutes];
+  if(includeActive&&activeRoute){
+    const segments=activeRoute.segments.filter(x=>x.pts.length>=2);
+    if(segments.length)routes.push({playerId:activeRoute.playerId,segments});
+  }
+  return {
+    name:document.getElementById('playNameInput').value,
+    description:document.getElementById('playDescInput').value,
+    playType:document.getElementById('playTypeSelect').value,
+    data:{players:lockedPlayPlayers(ePlayers,playFlipped),routes,zones:eZones,ball:eBall,flipped:playFlipped,
+      ...(typeof playbookExtras==='function'?playbookExtras():{})}
+  };
+}
+function draftIndicator(label,action='',mode=''){
+  const b=document.getElementById('playDraftStatus');
+  if(!b)return;
+  b.textContent=label;b.dataset.act=action;b.dataset.tone=mode;
+  b.disabled=!action;b.hidden=!label;
+}
+function stashPlayDraft(force=false){
+  const d=playDraft;
+  if(!d||d.conflict||(!force&&navStack.at(-1)!=='editorScreen'))return true;
+  const payload=draftPayload(),fingerprint=encodeDraft(payload);
+  if(fingerprint===d.last)return d.stored!==false;
+  if(fingerprint===d.baseline&&!d.pendingId){
+    draftStore.clear(d.key);d.last=fingerprint;d.stored=true;
+    if(!d.active)draftIndicator(currentPlay?'Saved':'New play');
+    return true;
+  }
+  const stored=draftStore.write(d.key,{payload,baseline:d.baseline,pendingId:d.pendingId||null});
+  d.last=stored?fingerprint:null;d.stored=stored;
+  if(!d.active)draftIndicator(stored?(navigator.onLine?'Draft on device':'Offline draft'):'Draft not backed up','save',stored?'draft':'warn');
+  return stored;
+}
+function restorePlayDraft(d, saved){
+  const p=saved.payload;
+  document.getElementById('playNameInput').value=p.name||'';
+  document.getElementById('playDescInput').value=p.description||'';
+  document.getElementById('playTypeSelect').value=p.playType||'';
+  playFlipped=!!p.data.flipped;
+  ePlayers=lockedPlayPlayers(p.data.players||[],playFlipped);
+  eRoutes=p.data.routes||[];eZones=p.data.zones||[];eBall=normalizeBallData(p.data.ball);
+  if(typeof resetPlaybookExtras==='function')resetPlaybookExtras(p.data);
+  d.conflict=null;d.pendingId=saved.pendingId||null;d.stored=true;d.last=null;
+  stashPlayDraft(true);buildOpts();drawAll();
+  draftIndicator('Draft restored','save','draft');
+}
+function openPlayDraft(){
+  const key={uid:auth.currentUser?.uid,book:currentPlaybook?.id,formation:currentFormation?.id,play:currentPlay?.id||'new'};
+  if(!canEdit||!draftKey(key)){playDraft=null;draftIndicator('');return;}
+  const baseline=encodeDraft(draftPayload());
+  const pendingKey={...key,play:'new'};
+  const pending=currentPlay?draftStore.read(pendingKey):null;
+  const saved=draftStore.read(key)||(pending?.pendingId===currentPlay?.id&&currentPlay?pending:null);
+  const d=playDraft={key,baseline,last:baseline,active:false,pendingId:null,conflict:null};
+  draftIndicator(currentPlay?'Saved':'New play');
+  if(!saved)return;
+  if(encodeDraft(saved.payload)===baseline){draftStore.clear(key);return;}
+  if(saved.baseline===baseline)restorePlayDraft(d,saved);
+  else {d.conflict=saved;draftIndicator('Review draft','restore','warn');}
+}
+document.getElementById('playDraftStatus').addEventListener('click',()=>{
+  if(!playDraft)return;
+  const d=playDraft;
+  if(d.conflict){
+    if(confirm('The saved play changed after this device draft was created. Restore the device draft into the editor? It will not replace the cloud copy until you save.'))restorePlayDraft(d,d.conflict);
+    return;
+  }
+  window.savePlay();
+});
+setInterval(()=>stashPlayDraft(),950);
+window.addEventListener('pagehide',()=>{if(navStack.at(-1)==='editorScreen')stashPlayDraft(true);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&navStack.at(-1)==='editorScreen')stashPlayDraft(true);});
+window.addEventListener('offline',()=>{if(navStack.at(-1)==='editorScreen'&&playDraft&&!playDraft.conflict)draftIndicator('Offline','save','draft');});
+window.addEventListener('online',()=>{if(navStack.at(-1)==='editorScreen'&&playDraft&&!playDraft.conflict)draftIndicator('Sync available','save','draft');});
+
 async function saveCurrentPlay(silent=false){
   if(!canEdit)return true;
-  if(activeRoute) commitRoute();
-  const name=document.getElementById('playNameInput').value.trim();
-  if(!name){toast('Enter a play name','err');return false;}
-  const description=document.getElementById('playDescInput').value.trim();
-  const playType=document.getElementById('playTypeSelect').value;
-  const data={players:lockedPlayPlayers(ePlayers),routes:eRoutes,zones:eZones,ball:eBall};
-  if(currentPlay){
-    currentPlay.name=name;currentPlay.description=description;currentPlay.playType=playType;currentPlay.data=data;
-    const i=plays.findIndex(p=>p.id===currentPlay.id);if(i!==-1)plays[i]=currentPlay;
-    await updateDoc(doc(db,'playbooks',currentPlaybook.id,'formations',currentFormation.id,'plays',currentPlay.id),{name,description,playType,data});
-  } else {
-    if(!enforceLimit('play')) return false;
-    const ord=nextOrder();
-    const ref=await addDoc(plCol(currentPlaybook.id,currentFormation.id),{name,description,playType,data,kind:'drawn',order:ord,createdAt:Date.now()});
-    currentPlay={id:ref.id,name,description,playType,data,kind:'drawn',order:ord,createdAt:Date.now()};
-    plays.push(currentPlay);
-  }
-  updatePlayNavButtons();
-  if(!silent) toast('Saved!','ok');
-  return true;
+  if(activeRoute)commitRoute();
+  const d=playDraft;
+  if(!d)return false;
+  if(d.conflict){toast('Review the device draft first.','err');return false;}
+  if(d.active){if(!silent)toast('Still syncing. Your draft remains on this device.','');return false;}
+  const raw=draftPayload(false);
+  if(currentPlay&&encodeDraft(raw)===d.baseline)return true;
+  const name=raw.name.trim(),description=raw.description.trim(),playType=raw.playType,data=raw.data;
+  if(!name){stashPlayDraft(true);if(!silent)toast('Name the play before saving.','err');return false;}
+  if(!navigator.onLine){const ok=stashPlayDraft(true);draftIndicator(ok?'Offline draft':'Not backed up','save',ok?'draft':'warn');if(!silent)toast(ok?'Draft saved on this device. Open it online to sync.':'Offline and device storage is unavailable.','err');return false;}
+  if(!currentPlay&&!enforceLimit('play')){stashPlayDraft(true);return false;}
+  const existing=currentPlay;
+  const book=currentPlaybook.id, formation=currentFormation.id;
+  const collection=plCol(book,formation);
+  const ref=existing?doc(collection,existing.id):d.pendingId?doc(collection,d.pendingId):doc(collection);
+  const ord=existing?.order??nextOrder(), createdAt=existing?.createdAt||Date.now();
+  if(!existing&&!d.pendingId){d.pendingId=ref.id;d.last=null;}
+  stashPlayDraft(true);
+  d.active=true;
+  draftIndicator('Syncing','','draft');
+  const work=(async()=>{
+    try{
+      if(existing)await updateDoc(ref,{name,description,playType,data});
+      else await setDoc(ref,{name,description,playType,data,kind:'drawn',order:ord,createdAt});
+      const previousKey=d.key;
+      draftStore.clear(previousKey,raw);
+      if(playDraft!==d)return true;
+      const latest=draftPayload();
+      const saved={...existing,id:ref.id,name,description,playType,data,kind:'drawn',order:ord,createdAt};
+      currentPlay=saved;
+      const i=plays.findIndex(x=>x.id===saved.id);
+      if(i<0)plays.push(saved);else plays[i]=saved;
+      d.key={...d.key,play:saved.id};d.pendingId=null;
+      d.baseline=encodeDraft({name,description,playType,data});d.last=d.baseline;
+      d.active=false;
+      if(encodeDraft(latest)===encodeDraft(raw)){
+        document.getElementById('playNameInput').value=name;
+        document.getElementById('playDescInput').value=description;
+      } else {
+        const moved=stashPlayDraft(true);
+        if(moved&&previousKey.play!==d.key.play)draftStore.clear(previousKey,latest);
+        return false;
+      }
+      draftIndicator('Saved');updatePlayNavButtons();
+      if(!silent)toast('Play saved','ok');
+      return true;
+    }catch(e){
+      console.error('Play save failed',e);
+      d.active=false;
+      if(playDraft===d){draftIndicator('Retry save','save','warn');toast(d.stored===false?'Could not save to the cloud or this device.':'Could not sync. Your draft is still on this device.','err');}
+      return false;
+    }finally{d.active=false;}
+  })();
+  let timer;
+  const wait=new Promise(resolve=>{timer=setTimeout(()=>{
+    if(playDraft===d)draftIndicator(d.stored===false?'Still syncing':'On device · syncing','','draft');
+    resolve(false);
+  },4500);});
+  try { return await Promise.race([work,wait]); } finally { clearTimeout(timer); }
 }
 
 window.openPlay=function(id, stayOnEditor=false){
   currentPlay=plays.find(p=>p.id===id);
   if(!currentPlay) return;
   stopRouteAnimation(false);
-  ePlayers=lockedPlayPlayers(currentPlay.data?.players||[]);
+  playFlipped=!!currentPlay.data?.flipped;
+  ePlayers=lockedPlayPlayers(currentPlay.data?.players||[],playFlipped);
   eRoutes=JSON.parse(JSON.stringify(currentPlay.data?.routes||[]));
   eZones=JSON.parse(JSON.stringify(currentPlay.data?.zones||[]));
   eBall=normalizeBallData(currentPlay.data?.ball);
+  resetPlaybookExtras(currentPlay.data);
   selP=null;eHistory=[];activeRoute=null;vx=0;vy=0;vs=1;
   document.getElementById('playNameInput').value=currentPlay.name;
   const desc=currentPlay.description||'';
@@ -3723,6 +4162,7 @@ window.openPlay=function(id, stayOnEditor=false){
   updatePlayNavButtons();
   tool='draw';setSegType('route');
   if(!stayOnEditor) navTo('editorScreen'); applyViewOnlyUiLocks();
+  openPlayDraft();
   setTimeout(()=>{
     refitAndDraw(window.innerWidth<720?8:24);
   },110);
@@ -3751,8 +4191,11 @@ window.backFromPlayEditor = async ()=>{
     const hasDraft=!!(currentPlay||name||eRoutes.length||eZones.length);
     if(hasDraft){
       const ok=await saveCurrentPlay(true);
-      if(!ok)return;
-      toast('Play saved','ok');
+      if(!ok){
+        const retained=playDraft?.conflict||stashPlayDraft(true);
+        if(!retained){toast('Could not save this draft. Stay here and try again.','err');return;}
+        toast('Draft kept on this device','');
+      }
     }
   }
   setPresentationMode(false);
@@ -4056,13 +4499,14 @@ function fitPlayToCanvas(extraPad=24){
 function refitAndDraw(extraPad=24){
   resizeCv();
   fitPlayToCanvas(extraPad);
-  drawAll();
+  if(xoTimeline.state().phase!=='idle') drawAnimated(xoTimeline.state().progress); else drawAll();
 }
 
 function setPresentationMode(on){
   const screen=document.getElementById('editorScreen');
   if(!screen) return;
   screen.classList.toggle('presentation-mode', !!on);
+  if(on) setEditorNotes(false);
 }
 
 function drawFieldOn(c,canv,sc,toScreen){
@@ -4089,19 +4533,19 @@ function drawFieldOn(c,canv,sc,toScreen){
   g.addColorStop(.62,'rgba(0,0,0,0)');
   g.addColorStop(1,'rgba(0,0,0,.30)');
   c.fillStyle=g;c.fillRect(tl.x,tl.y,fw,fh);
-  c.strokeStyle='rgba(255,255,255,.28)';
+  c.strokeStyle='rgba(242,255,244,.44)';
   c.lineWidth=Math.max(1,1.35*Math.min(sc,1.4));
   for(let i=0;i<=10;i++){
     const y=tl.y+i*fh/10;
     c.beginPath();c.moveTo(tl.x,y);c.lineTo(br.x,y);c.stroke();
   }
-  c.strokeStyle='rgba(255,255,255,.16)';
+  c.strokeStyle='rgba(255,255,255,.12)';
   c.lineWidth=Math.max(.75,1*Math.min(sc,1.2));
   for(let i=1;i<8;i++){
     const x=tl.x+i*fw/8;
     c.beginPath();c.moveTo(x,tl.y);c.lineTo(x,br.y);c.stroke();
   }
-  c.strokeStyle='rgba(255,255,255,.34)';
+  c.strokeStyle='rgba(255,255,255,.54)';
   c.lineWidth=Math.max(1,1.15*Math.min(sc,1.3));
   const hashXs=[.28,.72];
   for(let i=0;i<=10;i++){
@@ -4142,7 +4586,8 @@ function drawFieldOn(c,canv,sc,toScreen){
 
 function drawPlayersOn(c,canv,sc,players,selected,toScreen){
   players.forEach(p=>{
-    const s=toScreen(p.x,p.y),r=Math.max(9,19*Math.min(sc,1.45));
+    const dpr=canv.id==='playCanvas'?Number(canv.dataset.dpr)||1:1;
+    const s=toScreen(p.x,p.y),r=Math.max(10*dpr,19*Math.min(sc,1.45*dpr));
     c.save();
     c.shadowColor=p===selected?'rgba(255,255,255,.85)':'rgba(0,0,0,.48)';
     c.shadowBlur=p===selected?18:8;
@@ -4160,15 +4605,17 @@ function drawPlayersOn(c,canv,sc,players,selected,toScreen){
     }
     const base=p.color||'#f0b429';
     const grad=c.createRadialGradient(s.x-r*.35,s.y-r*.45,r*.15,s.x,s.y,r*1.2);
-    grad.addColorStop(0,'rgba(255,255,255,.45)');grad.addColorStop(.18,base);grad.addColorStop(1,'#c88909');
+    grad.addColorStop(0,'rgba(255,255,255,.35)');grad.addColorStop(.26,base);grad.addColorStop(1,base);
     c.fillStyle=grad;c.fill();
     c.shadowColor='transparent';
     c.strokeStyle=p===selected?'#fff':'rgba(0,0,0,.78)';
     c.lineWidth=p===selected?3:Math.max(1.5,2*Math.min(sc,1.2));c.stroke();
     c.strokeStyle='rgba(255,255,255,.30)';c.lineWidth=Math.max(.8,1*Math.min(sc,1));c.stroke();
-    c.fillStyle='#111';
+    const hex=/^#([\da-f]{6})$/i.exec(base)?.[1];
+    const light=hex ? .2126*parseInt(hex.slice(0,2),16)+.7152*parseInt(hex.slice(2,4),16)+.0722*parseInt(hex.slice(4),16) : 190;
+    c.fillStyle=light<124?'#fff':'#0b0f16';
     const lbl=(p.pos||'?').toString();
-    const baseFs=Math.max(9,11.5*Math.min(sc,1.4));
+    const baseFs=Math.max(11*dpr,12.5*Math.min(sc,1.4*dpr));
     const fs = lbl.length>=3 ? baseFs*0.74 : baseFs;
     c.font=`900 ${fs}px DM Sans`;
     c.textAlign='center';c.textBaseline='middle';c.fillText(lbl,s.x,s.y+.4);
@@ -4204,7 +4651,7 @@ function drawSegment(c, pts, type, color, isLast, sc){
     }
     c.stroke();
   } else {
-    c.setLineDash([]);
+    c.setLineDash(type==='block'?[lw*2.1,lw*1.35]:[]);
     c.beginPath();
     c.moveTo(pts[0].x,pts[0].y);
     pts.forEach(p=>c.lineTo(p.x,p.y));
@@ -4215,14 +4662,14 @@ function drawSegment(c, pts, type, color, isLast, sc){
     const angle=Math.atan2(last.y-prev.y, last.x-prev.x);
     c.setLineDash([]);
     if(type==='block'){
-      const tLen=10*Math.min(sc,1.5);
+      const tLen=Math.max(lw*2.3,10*Math.min(sc,1.5));
       c.lineWidth=lw;
       c.beginPath();
       c.moveTo(last.x+Math.cos(angle+Math.PI/2)*tLen,last.y+Math.sin(angle+Math.PI/2)*tLen);
       c.lineTo(last.x+Math.cos(angle-Math.PI/2)*tLen,last.y+Math.sin(angle-Math.PI/2)*tLen);
       c.stroke();
     } else if(type==='route'){
-      const aLen=12*Math.min(sc,1.5);
+      const aLen=Math.max(lw*2.5,12*Math.min(sc,1.5));
       c.fillStyle=color;
       c.save();
       c.translate(last.x,last.y);
@@ -4306,32 +4753,66 @@ function drawAll(){
   ctx.clearRect(0,0,cv.width,cv.height);
   ctx.fillStyle='#070809';ctx.fillRect(0,0,cv.width,cv.height);
   drawFieldOn(ctx,cv,vs,toS);
-  drawZonesOn(ctx,cv,vs,eZones,null,toS,ePlayers);
-  drawZonesOn(ctx,cv,vs,eZones,selZ,toS,ePlayers);
-  eRoutes.forEach(route=>{
+  drawZonesOn(ctx,cv,vs,positionFocusZones(eZones),selZ,toS,ePlayers);
+  positionFocusRoutes(eRoutes).forEach(route=>{
     route.segments.forEach((seg,si)=>{
       const pts=seg.pts.map(p=>toS(p.x,p.y));
       const isLast=si===route.segments.length-1;
       drawSegment(ctx,pts,seg.type,seg.color,isLast,vs);
     });
   });
-  if(activeRoute){
+  if(activeRoute&&(!positionFocus||activeRoute.playerId===positionFocus)){
     activeRoute.segments.forEach((seg,si)=>{
       const pts=seg.pts.map(p=>toS(p.x,p.y));
       const isLast=si===activeRoute.segments.length-1;
       drawSegment(ctx,pts,seg.type,seg.color,isLast,vs);
     });
   }
-  drawPlayersOn(ctx,cv,vs,ePlayers,selP,toS);
-  drawBallForCarrier(ctx,vs,toS,eBall,ePlayers);
+  drawPositionPlayers(ctx,cv,vs,ePlayers,selP,toS);
+  if(!positionFocus)drawBallForCarrier(ctx,vs,toS,eBall,ePlayers);
   updatePrecisionPads();
 }
+const xoNotes = document.getElementById('playInfoRow');
+const xoNotesBtn = document.getElementById('xoNotesBtn');
+function setEditorNotes(on){
+  xoNotes.hidden=!on;
+  xoNotesBtn.setAttribute('aria-expanded', String(on));
+}
+xoNotesBtn.addEventListener('click',()=>setEditorNotes(xoNotes.hidden));
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape' || xoNotes.hidden || document.getElementById('editorScreen').classList.contains('hidden')) return;
+  setEditorNotes(false); xoNotesBtn.focus();
+});
+const xoTime = document.getElementById('xoTimeline');
+const xoScrubber = document.getElementById('xoScrubber');
+const xoSpeed = document.getElementById('xoSpeedBtn');
+const xoAnimate = document.getElementById('animateBtn');
+const xoClock = document.getElementById('xoPlayTime');
+const xoTimeline = makePlayTimeline({
+  draw: drawAnimated,
+  status({progress,rate,phase,duration}){
+    xoTime.hidden=phase==='idle';
+    xoAnimate.textContent=phase==='playing'?'Ⅱ Pause': phase==='paused'?'▶ Resume': phase==='ended'?'↻ Replay':'▶ Play';
+    xoScrubber.value=String(Math.round(progress*1000));
+    xoClock.value=(progress*duration/1000).toFixed(1)+'s';
+    xoScrubber.setAttribute('aria-valuetext',xoClock.value+' of '+(duration/1000).toFixed(1)+' seconds');
+    xoSpeed.textContent=rate===.5?'½×':'1×';
+    xoSpeed.setAttribute('aria-pressed', String(rate===.5));
+    xoSpeed.setAttribute('aria-label',rate===.5?'Return to normal speed':'Switch to half speed');
+  }
+});
+xoScrubber.addEventListener('input',()=>xoTimeline.seek(Number(xoScrubber.value)/1000));
+xoSpeed.addEventListener('click',()=>xoTimeline.setRate(xoTimeline.state().rate===1?.5:1));
+document.getElementById('xoEditReset').addEventListener('click',()=>stopRouteAnimation(true));
+document.getElementById('segTypeRow').addEventListener('click',()=>{if(xoTimeline.state().phase!=='idle')stopRouteAnimation(true);},true);
+document.getElementById('xoFitBtn').addEventListener('click',()=>refitAndDraw(window.innerWidth<720?8:24));
 function stopRouteAnimation(redraw=true){
-  if(animId) cancelAnimationFrame(animId);
-  animId=null; animating=false;
-  const btn=document.getElementById('animateBtn');
-  if(btn) btn.textContent='▶ Animate';
-  if(redraw) drawAll();
+  if(!redraw)setEditorNotes(false);
+  const wasShown=xoTimeline.state().phase!=='idle';
+  xoTimeline.reset();
+  if(redraw) {
+    if(wasShown) resizeCv(); else drawAll();
+  }
 }
 
 function distPts(a,b){return Math.hypot((b.x-a.x),(b.y-a.y));}
@@ -4418,7 +4899,7 @@ function drawAnimated(progress){
   ctx.fillStyle='#070809';ctx.fillRect(0,0,cv.width,cv.height);
   drawFieldOn(ctx,cv,vs,toS);
 
-  eRoutes.forEach(route=>{
+  positionFocusRoutes(eRoutes).forEach(route=>{
     (route.segments||[]).forEach(seg=>{
       if(seg.type==='motion'){
         drawPartialSegment(seg,motionProg);
@@ -4429,7 +4910,7 @@ function drawAnimated(progress){
   });
 
   const moving=ePlayers.map(p=>({...p}));
-  eRoutes.forEach(route=>{
+  positionFocusRoutes(eRoutes).forEach(route=>{
     const i=moving.findIndex(p=>p.id===route.playerId);
     if(i===-1) return;
     const motionSegs=(route.segments||[]).filter(seg=>seg.type==='motion');
@@ -4444,33 +4925,26 @@ function drawAnimated(progress){
     }
     if(pt){moving[i].x=pt.x;moving[i].y=pt.y;}
   });
-  drawPlayersOn(ctx,cv,vs,moving,null,toS);
-  drawAnimatedBall(ctx,vs,toS,eBall,moving,snapProg);
+  drawZonesOn(ctx,cv,vs,positionFocusZones(eZones),null,toS,moving);
+  drawPositionPlayers(ctx,cv,vs,moving,null,toS);
+  if(!positionFocus)drawAnimatedBall(ctx,vs,toS,eBall,moving,snapProg);
 }
 
 
 window.toggleRouteAnimation=function(){
-  if(animating){ stopRouteAnimation(true); return; }
+  if(xoTimeline.state().phase==='playing'){ xoTimeline.pause(); return; }
   if(activeRoute) commitRoute();
   if(!eRoutes.length && !(eBall?.enabled && (eBall.sequence||[]).length>1)){ toast('No routes or ball sequence to animate',''); return; }
-  animating=true;
-  const btn=document.getElementById('animateBtn');
-  if(btn) btn.textContent='■ Stop';
-  const start=performance.now();
-  const dur=4200;
-  const step=(now)=>{
-    const p=Math.min(1,(now-start)/dur);
-    drawAnimated(p);
-    if(p<1 && animating) animId=requestAnimationFrame(step);
-    else { animating=false; animId=null; if(btn) btn.textContent='↻ Replay'; }
-  };
-  animId=requestAnimationFrame(step);
+  if(xoTime.hidden){xoTime.hidden=false; resizeCv(); fitPlayToCanvas(window.innerWidth<720?8:24);}
+  xoTimeline.play();
 };
 
 window.flipPlay=function(){
   if(!canEdit){toast('View only','err');return;}
   stopRouteAnimation(false);
   if(activeRoute) commitRoute();
+  pushH();
+  playFlipped=!playFlipped;
   ePlayers.forEach(p=>{p.x=FW-p.x;});
   eRoutes.forEach(r=>{(r.segments||[]).forEach(seg=>{(seg.pts||[]).forEach(pt=>{pt.x=FW-pt.x;});});});
   eZones.forEach(z=>{z.x=FW-z.x;});
@@ -4490,7 +4964,7 @@ window.togglePlayFullscreen=async function(){
     if(alreadyPresentation){
       setPresentationMode(false);
       const btn=document.getElementById('fullscreenBtn');
-      if(btn) btn.textContent='⛶ Fullscreen';
+      if(btn) btn.textContent='Full';
       setTimeout(()=>{refitAndDraw(window.innerWidth<720?8:24);},200);
       return;
     }
@@ -4502,7 +4976,7 @@ window.togglePlayFullscreen=async function(){
     // Browser may block fullscreen/orientation. Still use presentation layout inside the page.
     setPresentationMode(true);
     const btn=document.getElementById('fullscreenBtn');
-    if(btn) btn.textContent='⛶ Exit Fullscreen';
+    if(btn) btn.textContent='Exit full';
     toast('Presentation mode on','ok');
     setTimeout(()=>{refitAndDraw(12);},250);
   }
@@ -4513,7 +4987,7 @@ document.addEventListener('fullscreenchange',()=>{
   const active=!!document.fullscreenElement;
   setPresentationMode(active);
   const btn=document.getElementById('fullscreenBtn');
-  if(btn) btn.textContent=active?'⛶ Exit Fullscreen':'⛶ Fullscreen';
+  if(btn) btn.textContent=active?'Exit full':'Full';
   setTimeout(()=>{
     if(!document.getElementById('editorScreen').classList.contains('hidden')){
       refitAndDraw(active?12:24);
@@ -4529,10 +5003,13 @@ window.exitPresentationMode=function(){
 
 
 function playerAt(sx,sy){
-  return ePlayers.find(p=>{
-    const s=toS(p.x,p.y),r=Math.max(8,18*Math.min(vs,1.4));
-    return Math.hypot(sx-s.x,sy-s.y)<r+2;
-  });
+  const dpr=Number(cv.dataset.dpr)||1;
+  let result=null, nearest=Math.max(15*dpr,19*Math.min(vs,1.45*dpr))+2;
+  for(const p of ePlayers){
+    const s=toS(p.x,p.y),dist=Math.hypot(sx-s.x,sy-s.y);
+    if(dist<nearest){nearest=dist;result=p;}
+  }
+  return result;
 }
 
 function nearR(sx,sy){
@@ -4605,33 +5082,46 @@ cv.addEventListener('touchend',e=>{
       pinching=false;isPanning=false;zoneDragging=false;
       return;
     }
+    if(Math.hypot(dx,dy)<8 && (Date.now()-playSwipeT)<450){
+      const hit=playerAt(p.x,p.y);
+      if(hit) window.focusPlayPosition(hit.id);
+    }
   }
-  pinching=false;isPanning=false;
+  pinching=false;isPanning=false;zoneDragging=false;
 },{passive:false});
+cv.addEventListener('touchcancel',()=>{pinching=false;isPanning=false;zoneDragging=false;});
 
-cv.addEventListener('mousedown',e=>handleDown(e.offsetX,e.offsetY));
+cv.addEventListener('mousedown',e=>{
+ const p=scaledCanvasPoint(e,cv),hit=!canEdit&&playerAt(p.x,p.y);
+ if(hit){window.focusPlayPosition(hit.id);return;}
+ handleDown(p.x,p.y);
+});
 cv.addEventListener('mousemove',e=>{
-  if(zoneDragging && selZ){const fp=toF(e.offsetX,e.offsetY);selZ.x=fp.x-zoneDragOX;selZ.y=fp.y-zoneDragOY;drawAll();return;}
-  if(isPanning){vx=e.offsetX-panSX;vy=e.offsetY-panSY;drawAll();}
+  const p=scaledCanvasPoint(e,cv);
+  if(zoneDragging && selZ){const fp=toF(p.x,p.y);selZ.x=fp.x-zoneDragOX;selZ.y=fp.y-zoneDragOY;drawAll();return;}
+  if(isPanning){vx=p.x-panSX;vy=p.y-panSY;drawAll();}
 });
 cv.addEventListener('mouseup',()=>{isPanning=false;zoneDragging=false;});
 cv.addEventListener('wheel',e=>{
   e.preventDefault();
   const zf=e.deltaY>0?.92:1.09,ns=Math.min(4,Math.max(.25,vs*zf));
-  vx=e.offsetX-(e.offsetX-vx)*(ns/vs);vy=e.offsetY-(e.offsetY-vy)*(ns/vs);vs=ns;drawAll();
+  const p=scaledCanvasPoint(e,cv);
+  vx=p.x-(p.x-vx)*(ns/vs);vy=p.y-(p.y-vy)*(ns/vs);vs=ns;
+  if(xoTimeline.state().phase!=='idle') drawAnimated(xoTimeline.state().progress); else drawAll();
 },{passive:false});
 
 function handleDown(sx,sy){
-  if(animating) stopRouteAnimation(true);
+  if(xoTimeline.state().phase!=='idle') {stopRouteAnimation(true);return;}
   const fp=toF(sx,sy);
   const hit=playerAt(sx,sy);
-  if(!canEdit){
+  if(!canEdit||positionFocus!==null){
     isPanning=true;panSX=sx-vx;panSY=sy-vy;
     return;
   }
   const zhit=zoneAt(sx,sy);
   if(tool==='ball'){
     if(hit){
+      pushH();
       eBall.enabled=true;
       if(!eBall.mode) eBall.mode='basic';
       if(!Array.isArray(eBall.sequence)) eBall.sequence=[];
@@ -4829,13 +5319,13 @@ window.setSegType=function(t){
 function buildOpts(){
   const row=document.getElementById('optionsRow');
   let h='';
-  h+=`<span class="olbl">COLOR</span>`;
-  RCOLORS.forEach(c=>h+=`<div class="cdot${rColor===c?' on':''}" style="background:${c}${c==='#ffffff'?';border-color:#555':''}" onclick="setRC('${c}',this)"></div>`);
-  h+=`<div class="osep"></div>`;
   if(activeRoute){
     h+=`<button class="chip on" style="background:var(--green);color:#000;border-color:var(--green)" onclick="commitRoute()">✓ DONE</button>`;
     h+=`<div class="osep"></div>`;
   }
+  h+=`<span class="olbl">COLOR</span>`;
+  RCOLORS.forEach(c=>h+=`<button type="button" aria-label="Route color ${c}" class="cdot${rColor===c?' on':''}" style="background:${c}${c==='#ffffff'?';border-color:#555':''}" onclick="setRC('${c}',this)"></button>`);
+  h+=`<div class="osep"></div>`;
   if(tool==='zone' && !selZ){
     h+=`<div class="osep"></div><span class="olbl">${selP?'TAP FIELD TO PLACE LINKED ZONE':'TAP DEFENDER, THEN FIELD'}</span>`;
   }
@@ -4874,7 +5364,7 @@ function buildOpts(){
     }
     h+=`<button class="chip red" onclick="clearBallSequence()">Clear Ball</button><div class="osep"></div>`;
   }
-  h+=`<div class="osep"></div><button class="chip" onclick="undoA()">↩ UNDO</button>`;
+
   if(canEdit) h+=`<button class="chip red" onclick="clearCv()">✕ CLEAR</button>`;
   row.innerHTML=h;
 }
@@ -4894,8 +5384,10 @@ window.setSPLabel=(v)=>{ if(selP){ selP.pos=(v||'').toUpperCase().slice(0,3); dr
 window.commitRoute=commitRoute;
 window.finishRoute=commitRoute;
 
-function pushH(){ eHistory.push(JSON.parse(JSON.stringify({routes:eRoutes,zones:eZones,ball:eBall}))); if(eHistory.length>30)eHistory.shift(); }
+function pushH(){ eHistory.push(JSON.parse(JSON.stringify({routes:eRoutes,zones:eZones,ball:eBall,players:ePlayers,flipped:playFlipped}))); if(eHistory.length>30)eHistory.shift(); }
 window.undoA=function(){
+  if(!canEdit)return;
+  if(xoTimeline.state().phase!=='idle') stopRouteAnimation(true);
   if(activeRoute){
     if(activeRoute.segments.length>1){
       activeRoute.segments.pop();
@@ -4911,9 +5403,9 @@ window.undoA=function(){
   if(!eHistory.length){toast('Nothing to undo','');return;}
   const prev=eHistory.pop();
   if(Array.isArray(prev)){ eRoutes=prev; }
-  else { eRoutes=prev.routes||[]; eZones=prev.zones||[]; eBall=normalizeBallData(prev.ball); }
+  else { eRoutes=prev.routes||[]; eZones=prev.zones||[]; eBall=normalizeBallData(prev.ball);if(prev.players)ePlayers=prev.players;playFlipped=!!prev.flipped; }
   selZ=null;zoneDragging=false;
-  drawAll();toast('Undone','ok');
+  buildOpts();drawAll();toast('Undone','ok');
 };
 window.clearCv=function(){if(!confirm('Clear all routes and zones?'))return;pushH();eRoutes=[];eZones=[];activeRoute=null;selP=null;selZ=null;zoneDragging=false;buildOpts();drawAll();};
 
@@ -5993,7 +6485,7 @@ if(labCv){
 }
 
 window.addEventListener('resize',()=>{
-  if(!document.getElementById('editorScreen').classList.contains('hidden')){resizeCv(); if(document.getElementById('editorScreen').classList.contains('presentation-mode')) fitPlayToCanvas(12); drawAll();}
+  if(!document.getElementById('editorScreen').classList.contains('hidden'))refitAndDraw(window.innerWidth<720?8:24);
   if(!document.getElementById('formEditorScreen').classList.contains('hidden'))resizeFormCv();
   if(!document.getElementById('labScreen').classList.contains('hidden')) resizeLabCv();
   if(!document.getElementById('quizScreen').classList.contains('hidden')){
@@ -6013,21 +6505,24 @@ document.getElementById('regPassword').addEventListener('keydown',e=>{if(e.key==
 // ═══════════════════════════════════════════════
 onAuthStateChanged(auth, async user=>{
   authReady=true;
-  if(!user) return;
+  if(!user){clearGameDayView();return;}
   // Keep direct view-code links in view-only mode. Otherwise, restore signed-in users automatically.
   if(new URLSearchParams(location.search).get('code')) return;
+  if(!navigator.onLine && showOfflineGameDayEntry())return;
   try{
     const rec=await ensureUserRecord(user);
     await enterAccountApp(rec);
   }catch(e){
     console.warn('Auto-login skipped', e);
+    if(!navigator.onLine)showOfflineGameDayEntry();
   }
 });
 (async()=>{
   pushGuard();
+  if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline app shell unavailable',e));
   const syncConnectionLabel=()=>{
     const el=document.getElementById('connTag');if(!el)return;
-    el.textContent=navigator.onLine?'● Ready':'● No network connection';
+    el.textContent=navigator.onLine?'● Online':'● Offline';
     el.style.color=navigator.onLine?'var(--green)':'var(--red)';
   };
   syncConnectionLabel();

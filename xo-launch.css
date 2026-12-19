@@ -1,0 +1,23 @@
+:root{color-scheme:dark}
+#landingScreen.landing{overflow:auto;touch-action:pan-y;justify-content:flex-start;padding:clamp(4.7rem,10vh,8rem) 1rem 2rem;background:radial-gradient(ellipse at 50% 4%,#9e6b242a,transparent 45%),linear-gradient(140deg,#0b0e12,#11191a 63%,#0b1018)}
+#landingScreen .landing-box{width:min(100%,30rem);max-width:none;margin-inline:auto}
+#landingScreen .landing-img{width:clamp(88px,18vw,128px);height:auto}
+#landingScreen h1{font:clamp(2.15rem,8vw,4rem)/.94 'Bebas Neue',Impact,sans-serif;letter-spacing:.035em;margin:0 0 .55rem;color:#fff0d3}
+#landingScreen .landing-intro{font-size:.94rem;color:#c2c9ce;margin:.48rem 0 1rem;line-height:1.4}
+#landingScreen .app-version-badge{margin:.4rem 0 .8rem;display:inline-flex}
+#landingScreen .landing-card{width:100%;text-decoration:none;color:#f8f2e7;font:inherit;text-align:left;display:block;touch-action:manipulation}
+#landingScreen .landing-card-sub{color:#b9c4cc;font-size:.85rem}
+#landingScreen .landing-card-ico{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.14rem;letter-spacing:.04em}
+#landingScreen .landing-card:hover,#landingScreen .landing-card:focus-visible{border-color:#ffcc75}
+#landingScreen .xo-sample{margin-top:.4rem;background:#1c2c26;border-color:#577969}
+.xo-draft-status{min-height:36px;max-width:9rem;padding:.18rem .4rem;border-radius:.38rem;border:1px solid #355344;background:#193629;color:#d7f7e4;font-size:.7rem;font-weight:750;line-height:1.15;white-space:normal;text-align:center}
+.xo-draft-status[data-tone=draft]{color:#ffedc3;background:#403117;border-color:#795622}
+.xo-draft-status[data-tone=warn]{color:#ffe5dd;background:#582918;border-color:#944726}
+.xo-draft-status:disabled{opacity:1;cursor:default}
+.xo-draft-status[hidden]{display:none}
+@media(max-width:420px){.xo-draft-status{max-width:4.8rem;font-size:.66rem}}
+:focus-visible{outline:2px solid #fcd582;outline-offset:3px}
+#landingScreen .landing-card-title{display:inline-block}
+#landingScreen .landing-card-body{display:block}
+#landingScreen .landing-card-sub{display:block}
+#landingScreen .xo-sample br{display:none}
