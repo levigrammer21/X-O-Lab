@@ -18,3 +18,49 @@
 .xo-featurecard [hidden]{display:none!important}
 .xo-featurebar:has(.xo-full-cue){flex-wrap:wrap}
 .xo-featurebar .xo-full-cue{flex:1 0 100%;white-space:normal;padding:.15rem 0;font-size:.84rem}
+
+/* Keep the app frame fixed; only the panel under the finger should scroll. */
+@media screen {
+  html, body {
+    overscroll-behavior: none;
+    touch-action: auto;
+  }
+  body {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+  .screen {
+    min-width: 0;
+    min-height: 0;
+    overflow: clip;
+  }
+  .screen .scroll, .sheet, .xo-featuremodal, .quiz-note-text {
+    min-height: 0;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+  .screen .scroll > * {
+    flex-shrink: 0;
+  }
+  .screen .scroll {
+    overflow-x: hidden;
+  }
+  .sheet { max-height: 92dvh; }
+  .play-action-row, .play-control-strip, .opts, .lab-row, .lb-tabs {
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pinch-zoom;
+  }
+}
+
+@media screen {
+  #landingScreen.landing, .screen.pw-screen {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+  .screen.pw-screen { justify-content: safe center; }
+  :is(#landingScreen, .screen.pw-screen) > * { flex-shrink: 0; }
+  :is(#formEditorScreen, #labScreen) .canvas-wrap { min-height: 0; }
+}

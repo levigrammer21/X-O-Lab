@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>XO Playbook v2.0.0</title>
+<title>XO Playbook v2.0.1</title>
 <link rel="stylesheet" href="xo-launch.css">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1033,7 +1033,7 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
     <img src="icon-512.png" alt="XO Playbook" class="landing-img">
     <h1>Draw it. Teach it. Call it.</h1>
     <p class="landing-intro">An animated football playbook for coaches, players, and parents.</p>
-    <div class="app-version-badge" id="appVersionBadge">v2.0.0 · Game Day Edition</div>
+    <div class="app-version-badge" id="appVersionBadge">v2.0.1 · Game Day Edition</div>
     <button type="button" class="landing-card" onclick="goLogin()">
       <span class="landing-card-row">
         <span class="landing-card-ico" style="background:rgba(240,180,41,.15);color:var(--accent)">COACH</span>
@@ -1156,12 +1156,12 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
 <div class="screen hidden pw-screen" id="patchNotesScreen">
   <div class="pw-box">
     <h2>Patch Notes</h2>
-    <p>Current Version: <b id="patchCurrentVersion" style="color:var(--accent)">v2.0.0</b></p>
+    <p>Current Version: <b id="patchCurrentVersion" style="color:var(--accent)">v2.0.1</b></p>
 
 
     <div class="patch-version-card current">
       <div class="patch-current-label">Current Build</div>
-      <div class="patch-version-title"><span>v2.0.0</span> — Game Day Edition</div>
+      <div class="patch-version-title"><span>v2.0.1</span> — Game Day Edition</div>
       <ul class="patch-list">
         <li>Larger mobile field, recoverable play drafts, and slow-motion replay controls.</li>
         <li>Position-by-position teaching and linked plays in the same series.</li>
@@ -1567,7 +1567,8 @@ body{background:radial-gradient(circle at 50% -18%, rgba(240,180,41,.08), transp
   <div class="field"><label>Playbook Name (not a formation)</label><input id="npbName" placeholder="e.g. 5/6 Grade Spring 2026 Playbook"></div>
   <div class="field"><label>Description (optional)</label><input id="npbDesc" placeholder="Team, season, etc."></div>
   <div class="field" id="npbCodeField"><label>Custom View Code (Pro/Admin only)</label><input id="npbCode" placeholder="Leave blank to auto-generate" maxlength="12" style="text-transform:uppercase;letter-spacing:2px;font-family:monospace" autocomplete="off"></div>
-  <button class="btn btn-p" onclick="addPlaybook()">Create Playbook</button>
+  <p id="npbStatus" role="status" aria-live="polite" hidden style="font-size:13px;margin:0 0 12px"></p>
+  <button type="button" class="btn btn-p" id="npbCreate" onclick="addPlaybook()">Create Playbook</button>
 </div>
 
 <div class="overlay" id="newFormOverlay" onclick="closeSheet('newFormSheet')"></div>
@@ -1752,7 +1753,7 @@ const googleProvider = new GoogleAuthProvider();
 // ═══════════════════════════════════════════════
 // APP VERSION
 // ═══════════════════════════════════════════════
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.0.1';
 const RELEASE_NAME = 'Game Day Edition';
 function hydrateAppVersion(){
   const badge = document.getElementById('appVersionBadge');
@@ -2725,50 +2726,79 @@ function genViewCode(){
   return s;
 }
 
+let creatingPlaybook=false;
+function setNewPlaybookStatus(message, error=false){
+  const status=document.getElementById('npbStatus');
+  status.textContent=message;
+  status.style.color=error?'var(--red)':'var(--muted)';
+  status.hidden=!message;
+}
 window.addPlaybook = async ()=>{
-  const name=document.getElementById('npbName').value.trim();
-  if(!name){toast('Enter a playbook name','err');return;}
-  if(!enforceLimit('playbook')) return;
-  const customCodeRaw=document.getElementById('npbCode').value.trim().toUpperCase();
-  let code;
-  if(customCodeRaw){
-    if(!canCustomizeCodes()){ toast('Basic accounts use auto-generated view codes','err'); return; }
-    if(customCodeRaw.length<3 || customCodeRaw.length>12){
-      toast('Code must be 3–12 chars','err');return;
-    }
-    if(!/^[A-Z0-9]+$/.test(customCodeRaw)){
-      toast('Letters and numbers only','err');return;
-    }
-    const existing=await findPlaybookByCode(customCodeRaw);
-    if(existing){ toast('That code is already taken','err'); return; }
-    code=customCodeRaw;
-  } else {
-    let tries=0;
-    do{
-      code=genViewCode();
-      const existing=await findPlaybookByCode(code);
-      if(!existing)break;
-      tries++;
-    } while(tries<5);
+  if(creatingPlaybook) return;
+  const input=document.getElementById('npbName');
+  const name=input.value.trim();
+  if(!name){setNewPlaybookStatus('Enter a playbook name.',true);input.focus();return;}
+  if(!canEdit || !accountOwnerId()){setNewPlaybookStatus('Sign in as a coach to create a playbook.',true);return;}
+  if(!canCreateUnlimited() && playbooks.some(p=>ownsPlaybook(p))){
+    setNewPlaybookStatus('Basic accounts can create one playbook. Open your existing playbook to keep editing.',true);return;
   }
-  const ownerId = accountOwnerId();
-  const pb={
-    name,
-    description:document.getElementById('npbDesc').value.trim(),
-    viewCode:code,
-    ownerId,
-    createdAt:Date.now()
-  };
-  const ref=await addDoc(pbCol(),pb);
-  pb.id=ref.id;
-  playbooks.push(pb);
-  document.getElementById('npbName').value='';
-  document.getElementById('npbDesc').value='';
-  document.getElementById('npbCode').value='';
-  closeSheet('newPlaybookSheet');
-  renderPlaybooks();
-  toast('Playbook created — code: '+code,'ok');
+  if(!navigator.onLine){setNewPlaybookStatus('You’re offline. Reconnect to create your playbook.',true);return;}
+  const customCode=document.getElementById('npbCode').value.trim().toUpperCase();
+  if(customCode && !canCustomizeCodes()){setNewPlaybookStatus('Basic accounts use auto-generated view codes.',true);return;}
+  if(customCode && !/^[A-Z0-9]{3,12}$/.test(customCode)){
+    setNewPlaybookStatus('Use 3–12 letters or numbers for a custom code.',true);return;
+  }
+  const button=document.getElementById('npbCreate');
+  const ownerId=accountOwnerId();
+  const description=document.getElementById('npbDesc').value.trim();
+  creatingPlaybook=true;
+  button.disabled=true;
+  button.textContent='Creating…';
+  setNewPlaybookStatus('Checking the view code…');
+  let slow;
+  try{
+    let code='';
+    for(let attempt=0;attempt<(customCode?1:5);attempt++){
+      const candidate=customCode||genViewCode();
+      if(!await findPlaybookByCode(candidate)){code=candidate;break;}
+    }
+    if(!code){
+      setNewPlaybookStatus(customCode?'That view code is already taken. Try another.':'Couldn’t find an available code. Try again.',true);
+      return;
+    }
+    if(ownerId!==accountOwnerId() || !canEdit){
+      setNewPlaybookStatus('Your sign-in changed. Reopen New Playbook and try again.',true);
+      return;
+    }
+    const pb={name,description,viewCode:code,ownerId,createdAt:Date.now()};
+    setNewPlaybookStatus('Saving your playbook…');
+    slow=setTimeout(()=>setNewPlaybookStatus('Still waiting for the server. Keep this open so you don’t create a duplicate.'),8000);
+    const ref=await addDoc(pbCol(),pb);
+    if(ownerId!==accountOwnerId()) return;
+    pb.id=ref.id;
+    if(!playbooks.some(p=>p.id===pb.id)) playbooks.push(pb);
+    for(const id of ['npbName','npbDesc','npbCode']) document.getElementById(id).value='';
+    setNewPlaybookStatus('');
+    closeSheet('newPlaybookSheet');
+    renderPlaybooks();
+    toast('Playbook created · code: '+code,'ok');
+  }catch(error){
+    console.error('Create playbook failed',error);
+    const reason=error?.code||'';
+    setNewPlaybookStatus(
+      /permission-denied|unauthenticated/.test(reason)
+        ? 'Your account couldn’t save this playbook. Sign out and back in, then try again.'
+        : 'Couldn’t reach the playbook server. Check your connection and try again.',true);
+  }finally{
+    clearTimeout(slow);
+    creatingPlaybook=false;
+    button.disabled=false;
+    button.textContent='Create Playbook';
+  }
 };
+document.getElementById('npbName').addEventListener('keydown',event=>{
+  if(event.key==='Enter' && !event.isComposing){event.preventDefault();window.addPlaybook();}
+});
 
 window.openPlaybookMenu = ()=>{
   if(!currentPlaybook)return;
@@ -6355,6 +6385,7 @@ window.openLeaderboard=async function(refreshOnly=false){
 // ═══════════════════════════════════════════════
 window.openSheet=function(id){
   if(id==='newPlaybookSheet'){
+    if(!creatingPlaybook) setNewPlaybookStatus('');
     const codeField=document.getElementById('npbCodeField');
     const codeInput=document.getElementById('npbCode');
     const sub=document.getElementById('newPlaybookSub');
@@ -6366,6 +6397,7 @@ window.openSheet=function(id){
   setTimeout(()=>document.getElementById(id).classList.add('open'),10);
 };
 window.closeSheet=function(id){
+  if(id==='newPlaybookSheet' && creatingPlaybook && document.getElementById('npbCreate').disabled && !document.getElementById('npbStatus').hidden) return;
   document.getElementById(id).classList.remove('open');
   document.getElementById(id.replace('Sheet','Overlay')).classList.remove('open');
 };
